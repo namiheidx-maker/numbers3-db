@@ -3202,5 +3202,95 @@
     "win_count": 4,
     "avg_interval": 810.3333333333334,
     "draws_elapsed": 3684
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 1,
+    "number": "118",
+    "box_key": "118",
+    "win_count": 12,
+    "avg_interval": 521.5454545454545,
+    "draws_elapsed": 778
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 2,
+    "number": "484",
+    "box_key": "448",
+    "win_count": 12,
+    "avg_interval": 436.90909090909093,
+    "draws_elapsed": 576
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 3,
+    "number": "448",
+    "box_key": "448",
+    "win_count": 11,
+    "avg_interval": 421.6,
+    "draws_elapsed": 1313
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 4,
+    "number": "418",
+    "box_key": "148",
+    "win_count": 8,
+    "avg_interval": 721.0,
+    "draws_elapsed": 1300
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 5,
+    "number": "148",
+    "box_key": "148",
+    "win_count": 6,
+    "avg_interval": 783.8,
+    "draws_elapsed": 1467
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 6,
+    "number": "181",
+    "box_key": "118",
+    "win_count": 5,
+    "avg_interval": 761.75,
+    "draws_elapsed": 3129
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 7,
+    "number": "488",
+    "box_key": "488",
+    "win_count": 5,
+    "avg_interval": 887.25,
+    "draws_elapsed": 1333
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 8,
+    "number": "441",
+    "box_key": "144",
+    "win_count": 4,
+    "avg_interval": 810.3333333333334,
+    "draws_elapsed": 3685
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 9,
+    "number": "111",
+    "box_key": "111",
+    "win_count": 4,
+    "avg_interval": 1378.3333333333333,
+    "draws_elapsed": 2533
+  },
+  {
+    "based_on_draw_no": 7144,
+    "rank": 10,
+    "number": "444",
+    "box_key": "444",
+    "win_count": 3,
+    "avg_interval": 859.5,
+    "draws_elapsed": 1791
   }
 ]

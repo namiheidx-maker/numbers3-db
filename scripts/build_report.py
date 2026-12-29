@@ -577,7 +577,7 @@ def gap_filtered_pickup_html(gap_res: dict) -> dict:
         for area, _ in GAP_AREAS:
             cands = [(k, e) for k, e in info["cands"] if area == "all" or gap_area_of(k) == area]
             cells = "".join(
-                f'<div style="border:1px solid var(--rule); border-top:3px solid var(--area-{gap_area_of(k)}); border-radius:8px; padding:6px 4px; text-align:center; background:var(--surface-2);">'
+                f'<div class="gap-cell" data-el="{e}" style="border:1px solid var(--rule); border-top:3px solid var(--area-{gap_area_of(k)}); border-radius:8px; padding:6px 4px; text-align:center; background:var(--surface-2);">'
                 f'<div style="font-family:\'IBM Plex Mono\',monospace; font-weight:600; font-size:1.05rem; color:var(--accent);">{k}</div>'
                 f'<div style="font-size:.72rem; color:var(--ink-dim); font-variant-numeric:tabular-nums;">{e}回</div></div>'
                 for k, e in cands
@@ -592,7 +592,7 @@ def gap_filtered_pickup_html(gap_res: dict) -> dict:
             out[(kind, area)] = (
                 f'<div style="margin-bottom:10px;"><b style="font-size:1rem;">{name}区間：{info["label"]}回</b>'
                 f'<span style="color:var(--ink-dim); font-size:.85rem;">　直近{cur["W"]}回の間隔分布で理論との差 z={info["z"]:+.2f}'
-                f'{count_txt}{range_txt}</span></div>'
+                f'{count_txt}{range_txt}<span class="gap-shown" style="margin-left:8px; color:var(--accent);"></span></span></div>'
                 f'<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:6px;">{cells}</div>'
             )
     return out
@@ -1693,6 +1693,27 @@ def main():
     }}
 
     var gapState = {{kind: 'strong', area: 'all'}};
+    function applyGapElFilter() {{
+      var minV = parseInt(document.getElementById('gap-el-min').value, 10);
+      var maxV = parseInt(document.getElementById('gap-el-max').value, 10);
+      var active = !isNaN(minV) || !isNaN(maxV);
+      document.querySelectorAll('[id^="gapblk-"]').forEach(function(blk) {{
+        var cells = blk.querySelectorAll('.gap-cell'), shown = 0;
+        cells.forEach(function(c) {{
+          var e = parseInt(c.dataset.el, 10);
+          var ok = (isNaN(minV) || e >= minV) && (isNaN(maxV) || e <= maxV);
+          c.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        }});
+        var lbl = blk.querySelector('.gap-shown');
+        if (lbl) lbl.textContent = active ? '→ 経過回数フィルタ後 ' + shown + '個' : '';
+      }});
+    }}
+    function resetGapElFilter() {{
+      document.getElementById('gap-el-min').value = '';
+      document.getElementById('gap-el-max').value = '';
+      applyGapElFilter();
+    }}
     function setGap(which, value, btn) {{
       gapState[which] = value;
       document.querySelectorAll('[id^="gapblk-"]').forEach(el => el.style.display = 'none');
@@ -1727,6 +1748,14 @@ def main():
         <button class="gap-area-btn area-filter-btn" onclick="setGap('area','1',this)"><span style="color:var(--area-1);">●</span> 000〜333</button>
         <button class="gap-area-btn area-filter-btn" onclick="setGap('area','2',this)"><span style="color:var(--area-2);">●</span> 334〜666</button>
         <button class="gap-area-btn area-filter-btn" onclick="setGap('area','3',this)"><span style="color:var(--area-3);">●</span> 667〜999</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; align-items:center;">
+        <span style="font-size:.8rem; color:var(--ink-dim);">経過回数で絞り込み</span>
+        <input id="gap-el-min" type="number" min="0" placeholder="下限" oninput="applyGapElFilter()" style="width:80px; padding:4px 6px; border:1px solid var(--rule); border-radius:6px; background:var(--surface-2); color:var(--ink);">
+        <span style="color:var(--ink-dim);">〜</span>
+        <input id="gap-el-max" type="number" min="0" placeholder="上限" oninput="applyGapElFilter()" style="width:80px; padding:4px 6px; border:1px solid var(--rule); border-radius:6px; background:var(--surface-2); color:var(--ink);">
+        <span style="font-size:.8rem; color:var(--ink-dim);">回</span>
+        <button class="area-filter-btn" onclick="resetGapElFilter()">リセット</button>
       </div>
       {gap_blocks}
       <div style="margin-top:12px; padding:10px; background:color-mix(in srgb, var(--ink-mute) 10%, transparent); border-radius:4px; font-size:.85rem; color:var(--ink-dim);">
